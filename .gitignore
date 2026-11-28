@@ -1,27 +1,25 @@
-# Temporary uploaded images
-uploads/
 
 # Python cache
 __pycache__/
-*.pyc
+*.py[cod]
 
 # Virtual environment
 .venv/
+venv/
 
-# Local backup files
-*_local_backup*
-# PyCharm settings
+# IDE files
 .idea/
+.vscode/
 
-# Temporary uploads
-uploads/
+# Large trained models
+*.keras
+*.h5
+*.weights.h5
 
-# Python cache
-__pycache__/
-*.pyc
+# Keep model evaluation results
+!efficientnet_results.json
+!convnet_results.json
 
-# Virtual environment
-.venv/
-
-# Local backup files
-*_local_backup*
+# Temporary files
+*.log
+.DS_Store
