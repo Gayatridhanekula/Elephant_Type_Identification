@@ -1,0 +1,10 @@
+{
+    "model": "Artificial Neural Network",
+    "test_loss": 0.7339980602264404,
+    "test_accuracy": 0.5185185074806213,
+    "epochs": 10,
+    "classes": [
+        "African",
+        "Asian"
+    ]
+}

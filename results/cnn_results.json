@@ -1,0 +1,10 @@
+{
+    "model": "Convolutional Neural Network",
+    "test_loss": 0.6379240155220032,
+    "test_accuracy": 0.6560846567153931,
+    "epochs_completed": 7,
+    "classes": [
+        "African",
+        "Asian"
+    ]
+}
