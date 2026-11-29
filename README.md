@@ -1,4 +1,4 @@
-# Deep Learning-Based Image Classification
+# ELEPHANT TYPE IDENTIFICATION
 
 ## Project Overview
 
@@ -11,8 +11,6 @@ The project focuses on:
 Different neural network architectures are implemented, trained, tested, and compared to evaluate their classification performance.
 
 ---
-
-# Project 1: Elephant Type Identification
 
 ## Description
 
@@ -53,7 +51,7 @@ Elephant Type Identification is a deep learning-based image classification syste
 
 ---
 
-# Project 2: MNIST Handwritten Digit Classification
+# MNIST Handwritten Digit Classification
 
 ## Description
 
