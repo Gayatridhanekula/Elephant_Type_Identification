@@ -1,0 +1,206 @@
+
+/* =====================================
+   ELEPHANT TYPE IDENTIFICATION WEBSITE
+   ===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f5f3;
+    color: #26332c;
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+header {
+    background: #174d36;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+h2 {
+    color: #174d36;
+    margin-bottom: 15px;
+}
+
+h3 {
+    color: #236548;
+    margin-bottom: 15px;
+}
+
+/* IMAGE UPLOAD */
+
+.upload-box {
+    margin: 25px auto;
+    padding: 25px;
+    background: #edf5ef;
+    border: 2px dashed #39845e;
+    border-radius: 10px;
+}
+
+.upload-box label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.upload-box input {
+    max-width: 100%;
+}
+
+/* BUTTONS */
+
+button,
+.button,
+.comparison-link {
+    display: inline-block;
+    background: #24734e;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 12px 5px;
+}
+
+button:hover,
+.button:hover,
+.comparison-link:hover {
+    background: #174d36;
+}
+
+/* MODEL LIST */
+
+.models {
+    margin: 35px 0;
+}
+
+.model-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.model-list span {
+    background: #e2f1e7;
+    color: #174d36;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* UPLOADED IMAGE */
+
+.uploaded-image {
+    margin: 30px auto;
+}
+
+.uploaded-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 3px solid #d8e8dd;
+}
+
+/* PREDICTION RESULTS */
+
+.results {
+    margin: 35px 0;
+}
+
+.result-card {
+    background: #f0f7f2;
+    border: 1px solid #c8dfcf;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 10px;
+    min-width: 180px;
+}
+
+/* COMPARISON GRAPHS */
+
+.chart-section {
+    margin: 35px auto;
+    padding: 20px;
+    background: #f8faf8;
+    border-radius: 10px;
+    border: 1px solid #dce9df;
+}
+
+.chart-section img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 15px auto;
+}
+
+/* ERROR MESSAGE */
+
+.error-message {
+    background: #ffe5e5;
+    color: #a40000;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+/* FOOTER */
+
+footer {
+    background: #174d36;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .container {
+        width: 95%;
+        padding: 18px;
+    }
+
+    .model-list {
+        flex-direction: column;
+    }
+
+    .result-card {
+        min-width: auto;
+    }
+}

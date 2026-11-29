@@ -1,0 +1,22 @@
+{
+    "ANN": {
+        "accuracy": 51.851850748062134,
+        "loss": 0.7339980602264404,
+        "training_time_seconds": 0
+    },
+    "CNN": {
+        "accuracy": 65.6084656715393,
+        "loss": 0.6379240155220032,
+        "training_time_seconds": 0
+    },
+    "EfficientNetB0": {
+        "accuracy": 88.88888955116272,
+        "loss": 0.4029536247253418,
+        "training_time_seconds": 309.0185408592224
+    },
+    "Custom ConvNet": {
+        "accuracy": 54.497355222702026,
+        "loss": 0.7879301905632019,
+        "training_time_seconds": 210.46809339523315
+    }
+}

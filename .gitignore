@@ -9,17 +9,24 @@ venv/
 
 # IDE files
 .idea/
-.vscode/
 
-# Large trained models
-*.keras
-*.h5
+# Model training temporary files
 *.weights.h5
+*.log
+
+# Uploaded images
+static/uploads/
+uploads/
+
+# Temporary backup files
+.gitignore_local_backup
+README_local_backup.md
+
+# Operating system files
+.DS_Store
+Thumbs.db
 
 # Keep model evaluation results
 !efficientnet_results.json
 !convnet_results.json
 
-# Temporary files
-*.log
-.DS_Store

@@ -3,60 +3,89 @@ import json
 import os
 import matplotlib.pyplot as plt
 
-print("\n====================================")
-print("ANN vs CNN MODEL COMPARISON")
-print("====================================")
-
-# Load ANN results
-with open("results/ann_results.json", "r") as file:
-    ann_results = json.load(file)
-
-# Load CNN results
-with open("results/cnn_results.json", "r") as file:
-    cnn_results = json.load(file)
-
-# Extract accuracy and loss
-ann_accuracy = ann_results["test_accuracy"] * 100
-cnn_accuracy = cnn_results["test_accuracy"] * 100
-
-ann_loss = ann_results["test_loss"]
-cnn_loss = cnn_results["test_loss"]
-
-# Display comparison
-print("\nMODEL PERFORMANCE")
-print("------------------------------------")
-
-print(f"ANN Accuracy : {ann_accuracy:.2f}%")
-print(f"CNN Accuracy : {cnn_accuracy:.2f}%")
-
-print(f"ANN Loss     : {ann_loss:.4f}")
-print(f"CNN Loss     : {cnn_loss:.4f}")
-
-# Identify better model
-if cnn_accuracy > ann_accuracy:
-    better_model = "CNN"
-elif ann_accuracy > cnn_accuracy:
-    better_model = "ANN"
-else:
-    better_model = "Both models have equal accuracy"
-
-print("\nBETTER PERFORMING MODEL:", better_model)
+print("\n==============================================")
+print("ELEPHANT TYPE IDENTIFICATION - MODEL COMPARISON")
+print("==============================================")
 
 # Create results folder
 os.makedirs("results", exist_ok=True)
 
-# Plot accuracy comparison
-plt.figure(figsize=(8, 5))
+# Model result files
+result_files = {
+    "ANN": "results/ann_results.json",
+    "CNN": "results/cnn_results.json",
+    "ResNet50": "resnet50_results.json",
+    "EfficientNetB0": "efficientnet_results.json",
+    "Custom ConvNet": "convnet_results.json"
+}
 
-models = ["ANN", "CNN"]
-accuracies = [ann_accuracy, cnn_accuracy]
+# Load available model results
+model_results = {}
+
+for model_name, file_path in result_files.items():
+
+    if os.path.exists(file_path):
+        with open(file_path, "r") as file:
+            model_results[model_name] = json.load(file)
+
+        print(f"{model_name} results loaded successfully.")
+
+    else:
+        print(f"WARNING: {file_path} not found. Skipping {model_name}.")
+
+if len(model_results) < 2:
+    raise ValueError("At least two model result files are required.")
+
+# Extract performance metrics
+models = []
+accuracies = []
+losses = []
+training_times = []
+
+for model_name, results in model_results.items():
+
+    models.append(model_name)
+
+    accuracy = results["test_accuracy"] * 100
+    loss = results["test_loss"]
+    training_time = results.get("training_time_seconds", 0)
+
+    accuracies.append(accuracy)
+    losses.append(loss)
+    training_times.append(training_time)
+
+
+# Display comparison
+print("\n========== MODEL PERFORMANCE ==========")
+
+for i, model_name in enumerate(models):
+
+    print(f"\nModel: {model_name}")
+    print(f"Accuracy: {accuracies[i]:.2f}%")
+    print(f"Loss: {losses[i]:.4f}")
+    print(f"Training Time: {training_times[i]:.2f} seconds")
+
+
+# Identify best performing model
+best_index = accuracies.index(max(accuracies))
+best_model = models[best_index]
+
+print("\n==============================================")
+print("BEST PERFORMING MODEL:", best_model)
+print(f"Highest Test Accuracy: {accuracies[best_index]:.2f}%")
+print("==============================================")
+
+
+# Accuracy comparison graph
+plt.figure(figsize=(11, 6))
 
 bars = plt.bar(models, accuracies)
 
-plt.title("ANN vs CNN Accuracy Comparison")
-plt.xlabel("Machine Learning Models")
+plt.title("Accuracy Comparison of Deep Learning Models")
+plt.xlabel("Deep Learning Models")
 plt.ylabel("Test Accuracy (%)")
 plt.ylim(0, 100)
+plt.xticks(rotation=20)
 
 for bar, accuracy in zip(bars, accuracies):
     plt.text(
@@ -70,16 +99,16 @@ plt.tight_layout()
 plt.savefig("results/accuracy_comparison.png")
 plt.show()
 
-# Plot loss comparison
-plt.figure(figsize=(8, 5))
 
-losses = [ann_loss, cnn_loss]
+# Loss comparison graph
+plt.figure(figsize=(11, 6))
 
 bars = plt.bar(models, losses)
 
-plt.title("ANN vs CNN Loss Comparison")
-plt.xlabel("Machine Learning Models")
+plt.title("Loss Comparison of Deep Learning Models")
+plt.xlabel("Deep Learning Models")
 plt.ylabel("Test Loss")
+plt.xticks(rotation=20)
 
 for bar, loss in zip(bars, losses):
     plt.text(
@@ -94,6 +123,51 @@ plt.tight_layout()
 plt.savefig("results/loss_comparison.png")
 plt.show()
 
-print("\nComparison charts saved successfully!")
-print("Results folder: results/")
-print("\nModel comparison completed successfully!")
+
+# Training time comparison graph
+plt.figure(figsize=(11, 6))
+
+bars = plt.bar(models, training_times)
+
+plt.title("Training Time Comparison of Deep Learning Models")
+plt.xlabel("Deep Learning Models")
+plt.ylabel("Training Time (Seconds)")
+plt.xticks(rotation=20)
+
+for bar, training_time in zip(bars, training_times):
+    plt.text(
+        bar.get_x() + bar.get_width() / 2,
+        bar.get_height(),
+        f"{training_time:.2f}",
+        ha="center",
+        va="bottom"
+    )
+
+plt.tight_layout()
+plt.savefig("results/training_time_comparison.png")
+plt.show()
+
+
+# Save comparison results
+comparison_results = {}
+
+for i, model_name in enumerate(models):
+    comparison_results[model_name] = {
+        "accuracy": accuracies[i],
+        "loss": losses[i],
+        "training_time_seconds": training_times[i]
+    }
+
+with open("results/model_comparison.json", "w") as file:
+    json.dump(comparison_results, file, indent=4)
+
+
+print("\n==============================================")
+print("COMPARISON COMPLETED SUCCESSFULLY!")
+print("==============================================")
+print("Generated files:")
+print("1. results/accuracy_comparison.png")
+print("2. results/loss_comparison.png")
+print("3. results/training_time_comparison.png")
+print("4. results/model_comparison.json")
+

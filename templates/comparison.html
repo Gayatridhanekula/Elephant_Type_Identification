@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Model Comparison - Elephant Identification</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>🐘 Elephant Type Identification</h1>
+        <p>Deep Learning Model Performance Comparison</p>
+    </header>
+
+    <main class="container">
+
+        <h2>Model Performance Analysis</h2>
+
+        <p>
+            Comparison of ANN, CNN, ResNet50,
+            EfficientNetB0 and Custom ConvNet.
+        </p>
+
+        <section class="chart-section">
+            <h3>Accuracy Comparison</h3>
+
+            <img
+                src="{{ url_for('static', filename='results/accuracy_comparison.png') }}"
+                alt="Accuracy Comparison Graph"
+                style="max-width:100%; height:auto;">
+        </section>
+
+        <section class="chart-section">
+            <h3>Loss Comparison</h3>
+
+            <img
+                src="{{ url_for('static', filename='results/loss_comparison.png') }}"
+                alt="Loss Comparison Graph"
+                style="max-width:100%; height:auto;">
+        </section>
+
+        <section class="chart-section">
+            <h3>Training Time Comparison</h3>
+
+            <img
+                src="{{ url_for('static', filename='results/training_time_comparison.png') }}"
+                alt="Training Time Comparison Graph"
+                style="max-width:100%; height:auto;">
+        </section>
+
+        <a href="/" class="button">
+            Back to Home
+        </a>
+
+    </main>
+
+    <footer>
+        <p>Elephant Type Identification Using Deep Learning</p>
+    </footer>
+
+</body>
+</html>

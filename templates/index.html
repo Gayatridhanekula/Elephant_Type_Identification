@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elephant Type Identification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>🐘 Elephant Type Identification</h1>
+        <p>AI-Based African and Asian Elephant Classification</p>
+    </header>
+
+    <main class="container">
+
+        <h2>Identify Elephant Type</h2>
+
+        <p>Upload an elephant image to predict its type using five deep learning models.</p>
+
+        {% if error %}
+            <div class="error-message">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form action="/" method="POST" enctype="multipart/form-data">
+
+            <div class="upload-box">
+                <label for="image">Choose Elephant Image</label>
+                <input type="file" id="image" name="elephant_image"
+                       accept=".jpg,.jpeg,.png" required>
+            </div>
+
+            <button type="submit">Predict Elephant Type</button>
+
+        </form>
+
+        {% if image_url %}
+        <section class="uploaded-image">
+            <h3>Uploaded Elephant Image</h3>
+            <img src="{{ image_url }}" alt="Uploaded Elephant"
+                 style="max-width: 300px; border-radius: 12px;">
+        </section>
+        {% endif %}
+
+        {% if results %}
+        <section class="results">
+            <h2>Prediction Results</h2>
+
+            <div class="model-list">
+                {% for model_name, result in results.items() %}
+                <div class="result-card">
+                    <h3>{{ model_name }}</h3>
+                    <p>Predicted Type: <strong>{{ result.prediction }}</strong></p>
+                    <p>Confidence: <strong>{{ "%.2f"|format(result.confidence) }}%</strong></p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        <section class="models">
+            <h3>Models Used</h3>
+            <div class="model-list">
+                <span>ANN</span>
+                <span>CNN</span>
+                <span>ResNet50</span>
+                <span>EfficientNetB0</span>
+                <span>Custom ConvNet</span>
+            </div>
+        </section>
+
+        <a href="/comparison" class="comparison-link">
+            View Model Comparison
+        </a>
+
+    </main>
+
+    <footer>
+        <p>Elephant Type Identification Using Deep Learning</p>
+    </footer>
+
+</body>
+</html>

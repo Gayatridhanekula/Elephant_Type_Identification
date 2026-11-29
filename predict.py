@@ -1,170 +1,178 @@
 
 import os
 import numpy as np
-from tensorflow.keras.models import load_model
+import tensorflow as tf
+
 from tensorflow.keras.preprocessing import image
-
-# Configuration
-IMAGE_SIZE = (128, 128)
-
-CLASS_NAMES = ['African', 'Asian']
-
-# Correct model paths
-CNN_MODEL_PATH = "models/cnn_model.keras"
-ANN_MODEL_PATH = "models/ann_model.keras"
+from tensorflow.keras.applications.resnet50 import preprocess_input as resnet_preprocess
+from tensorflow.keras.applications.efficientnet import preprocess_input as efficientnet_preprocess
 
 
-# Load trained models
+# ==========================================
+# ELEPHANT TYPE IDENTIFICATION
+# FIVE MODEL PREDICTION SYSTEM
+# ==========================================
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+CLASS_NAMES = ["African", "Asian"]
+
+MODEL_PATHS = {
+    "ANN": "ann_implementation.keras",
+    "CNN": "cnn_implementation.keras",
+    "Custom ConvNet": "convnet_model.keras",
+    "EfficientNetB0": "efficientnet_model.keras",
+    "ResNet50": "resnet50_elephant_model.keras"
+}
+
+
+# ==========================================
+# LOAD ALL FIVE TRAINED MODELS
+# ==========================================
+
 def load_trained_models():
 
-    if not os.path.exists(CNN_MODEL_PATH):
-        raise FileNotFoundError(
-            "CNN model not found: " + CNN_MODEL_PATH
+    loaded_models = {}
+
+    print("\nLoading Five Trained Models...")
+
+    for model_name, model_file in MODEL_PATHS.items():
+
+        model_path = os.path.join(BASE_DIR, model_file)
+
+        if not os.path.exists(model_path):
+            raise FileNotFoundError(
+                f"Model file not found: {model_path}"
+            )
+
+        loaded_models[model_name] = tf.keras.models.load_model(
+            model_path,
+            compile=False
         )
 
-    if not os.path.exists(ANN_MODEL_PATH):
-        raise FileNotFoundError(
-            "ANN model not found: " + ANN_MODEL_PATH
-        )
+        print(f"{model_name} loaded successfully!")
 
-    cnn_model = load_model(CNN_MODEL_PATH)
-    ann_model = load_model(ANN_MODEL_PATH)
-
-    print("\nCNN model loaded successfully!")
-    print("ANN model loaded successfully!")
-
-    return cnn_model, ann_model
+    return loaded_models
 
 
-# Preprocess elephant image
-def preprocess_image(image_path):
+# ==========================================
+# PREPARE IMAGE
+# ==========================================
+
+def prepare_image(image_path, model_name):
 
     if not os.path.exists(image_path):
         raise FileNotFoundError(
-            "Image not found: " + image_path
+            f"Image not found: {image_path}"
         )
+
+    if model_name == "Custom ConvNet" or model_name == "EfficientNetB0":
+        img_size = (224, 224)
+    else:
+        img_size = (128, 128)
 
     img = image.load_img(
         image_path,
-        target_size=IMAGE_SIZE,
-        color_mode="rgb"
+        target_size=img_size
     )
 
     img_array = image.img_to_array(img)
 
-    # Do not divide by 255 here.
-    # Both trained models contain their own Rescaling layer.
+    img_array = np.expand_dims(img_array, axis=0)
+
+    # ANN and CNN preprocessing
+    if model_name in ["ANN", "CNN"]:
+        img_array = img_array / 255.0
+
+    # Custom ConvNet preprocessing
+    elif model_name == "Custom ConvNet":
+        img_array = img_array / 255.0
+
+    # EfficientNetB0 preprocessing
+    elif model_name == "EfficientNetB0":
+        img_array = efficientnet_preprocess(img_array)
+
+    # ResNet50 preprocessing
+    elif model_name == "ResNet50":
+        img_array = resnet_preprocess(img_array)
 
     return img_array
 
 
-# Predict elephant type
-def predict_elephant(model, img_array):
+# ==========================================
+# PREDICT ELEPHANT TYPE
+# ==========================================
 
-    input_shape = model.input_shape
+def predict_elephant(image_path, loaded_models):
 
-    if len(input_shape) == 2:
-        model_input = img_array.reshape(1, -1)
-    else:
-        model_input = np.expand_dims(img_array, axis=0)
+    results = {}
 
-    prediction = model.predict(
-        model_input,
-        verbose=0
-    )
+    print("\n======================================")
+    print("ELEPHANT TYPE PREDICTION RESULTS")
+    print("======================================")
 
-    if prediction.shape[-1] == 1:
+    for model_name, model in loaded_models.items():
 
-        probability = float(prediction[0][0])
+        print(f"\nPredicting using {model_name}...")
 
-        class_index = (
-            1 if probability >= 0.5 else 0
+        processed_image = prepare_image(
+            image_path,
+            model_name
         )
 
-        confidence = (
-            probability
-            if class_index == 1
-            else 1 - probability
+        prediction = model.predict(
+            processed_image,
+            verbose=0
         )
 
-    else:
+        probability = float(np.asarray(prediction).reshape(-1)[0])
 
-        class_index = int(
-            np.argmax(prediction[0])
-        )
-
-        confidence = float(
-            prediction[0][class_index]
-        )
-
-    return (
-        CLASS_NAMES[class_index],
-        confidence * 100
-    )
-
-
-# Main program
-def main():
-
-    print("\n================================")
-    print("   ELEPHANT TYPE IDENTIFICATION")
-    print("================================")
-
-    try:
-
-        # Load CNN and ANN models
-        cnn_model, ann_model = load_trained_models()
-
-        # Get image path
-        image_path = input(
-            "\nEnter complete elephant image path: "
-        ).strip().strip('"')
-
-        # Process image
-        img_array = preprocess_image(image_path)
-
-        # CNN prediction
-        cnn_result, cnn_confidence = predict_elephant(
-            cnn_model,
-            img_array
-        )
-
-        # ANN prediction
-        ann_result, ann_confidence = predict_elephant(
-            ann_model,
-            img_array
-        )
-
-        # Display results
-        print("\n================================")
-        print("       PREDICTION RESULTS")
-        print("================================")
-
-        print("\nCNN MODEL")
-        print("Predicted Type:", cnn_result)
-        print("Confidence: {:.2f}%".format(cnn_confidence))
-
-        print("\nANN MODEL")
-        print("Predicted Type:", ann_result)
-        print("Confidence: {:.2f}%".format(ann_confidence))
-
-        print("\n================================")
-
-        if cnn_result == ann_result:
-
-            print("Both models predicted:", cnn_result)
-
+        if probability >= 0.5:
+            predicted_class = "Asian"
+            confidence = probability * 100
         else:
+            predicted_class = "African"
+            confidence = (1 - probability) * 100
 
-            print("CNN and ANN predictions are different.")
+        results[model_name] = {
+            "prediction": predicted_class,
+            "confidence": round(confidence, 2)
+        }
 
-        print("================================")
+        print("Predicted Type:", predicted_class)
+        print("Confidence:", round(confidence, 2), "%")
 
-    except Exception as e:
+    print("\n======================================")
+    print("ALL FIVE MODELS COMPLETED")
+    print("======================================")
 
-        print("\nERROR:", str(e))
+    return results
 
+
+# ==========================================
+# MAIN PROGRAM
+# ==========================================
 
 if __name__ == "__main__":
-    main()
+
+    models_loaded = load_trained_models()
+
+    test_image = input(
+        "\nEnter the complete elephant image path: "
+    ).strip().strip('"')
+
+    prediction_results = predict_elephant(
+        test_image,
+        models_loaded
+    )
+
+    print("\nFINAL MODEL COMPARISON")
+
+    for model_name, result in prediction_results.items():
+
+        print(
+            f"{model_name}: "
+            f"{result['prediction']} "
+            f"({result['confidence']}%)"
+        )
 
